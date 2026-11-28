@@ -1,5 +1,5 @@
-const SUPABASE_URL = 'https://jopbisftjenutsuygdan.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_5Z-OnlpIxADwznGfHZxa6A_X6qsxmT8';
+const SUPABASE_URL = 'ADICIONE_A_SUA_URL';
+const SUPABASE_KEY = 'ADICIONE_A_SUA_URL';
 
 const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
