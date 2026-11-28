@@ -1,7 +1,3 @@
-/* =========================================================
-   1. Variáveis e tema
-   ========================================================= */
-
 :root {
   --bg: #000;
   --card: #111;
@@ -54,10 +50,6 @@
 }
 
 
-/* =========================================================
-   2. Base
-   ========================================================= */
-
 * {
   box-sizing: border-box;
 }
@@ -76,10 +68,6 @@ body {
   font: 15px/1.45 Inter, system-ui, "Segoe UI", Roboto, Arial, sans-serif;
 }
 
-
-/* =========================================================
-   3. Cabeçalho
-   ========================================================= */
 
 header {
   display: flex;
@@ -119,10 +107,6 @@ header {
 }
 
 
-/* =========================================================
-   4. Conteúdo principal
-   ========================================================= */
-
 main {
   max-width: 1100px;
   margin: 0 auto;
@@ -130,9 +114,6 @@ main {
 }
 
 
-/* =========================================================
-   5. Navegação
-   ========================================================= */
 
 nav {
   position: fixed;
@@ -180,10 +161,6 @@ nav button.on {
   color: var(--ac);
 }
 
-
-/* =========================================================
-   6. Cronômetros
-   ========================================================= */
 
 .clock {
   display: flex;
@@ -283,9 +260,6 @@ nav button.on {
   background: var(--mut);
 }
 
-/* =========================================================
-   7. Botões
-   ========================================================= */
 
 .row {
   display: flex;
@@ -327,10 +301,6 @@ nav button.on {
 }
 
 
-/* =========================================================
-   8. Foco e textos
-   ========================================================= */
-
 .btn:focus-visible,
 .chip:focus-visible,
 .ib:focus-visible,
@@ -354,10 +324,6 @@ nav button:focus-visible {
 }
 
 
-/* =========================================================
-   9. Cards e grids
-   ========================================================= */
-
 .card {
   padding: 18px 20px;
 
@@ -378,10 +344,6 @@ nav button:focus-visible {
   gap: 14px;
 }
 
-
-/* =========================================================
-   10. Alertas e progresso
-   ========================================================= */
 
 .alert {
   display: flex;
@@ -417,10 +379,6 @@ nav button:focus-visible {
 }
 
 
-/* =========================================================
-   11. Informações e estatísticas
-   ========================================================= */
-
 .big {
   font-size: 30px;
   font-weight: 700;
@@ -446,10 +404,6 @@ nav button:focus-visible {
   font-size: 12px;
 }
 
-
-/* =========================================================
-   12. Filtros
-   ========================================================= */
 
 .chips {
   display: flex;
@@ -480,10 +434,6 @@ nav button:focus-visible {
   color: #fff;
 }
 
-
-/* =========================================================
-   13. Formulários
-   ========================================================= */
 
 input,
 select,
@@ -518,10 +468,6 @@ input[type="checkbox"] {
   cursor: pointer;
 }
 
-
-/* =========================================================
-   14. Lista e histórico
-   ========================================================= */
 
 ol {
   margin: 8px 0 0;
@@ -558,10 +504,6 @@ h3 {
 }
 
 
-/* =========================================================
-   15. Gráfico semanal
-   ========================================================= */
-
 .wk {
   display: flex;
   gap: 10px;
@@ -593,10 +535,6 @@ h3 {
 }
 
 
-/* =========================================================
-   16. Toast
-   ========================================================= */
-
 #toast {
   position: fixed;
   left: 50%;
@@ -626,19 +564,11 @@ h3 {
 }
 
 
-/* =========================================================
-   17. Primeiro acesso
-   ========================================================= */
-
 .wel {
   max-width: 420px;
   margin: 6vh auto 0;
 }
 
-
-/* =========================================================
-   18. Responsividade
-   ========================================================= */
 
 @media (max-width: 600px) {
   nav {
@@ -668,31 +598,144 @@ h3 {
     gap: 5px;
   }
 }
-/* ===== Correções para celular e leitura ===== */
-:root{--mut:#a8a8b0}
-@media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--mut:#52525b}}
-:root[data-theme="light"]{--mut:#52525b}
-body{font-size:16px;line-height:1.55;-webkit-text-size-adjust:100%}
-main{padding:8px 16px calc(110px + env(safe-area-inset-bottom,0px))}
-input,select,textarea{font-size:16px;min-height:46px}
-.mut,.cap,.sub,.note{font-size:14px}
-h3{font-size:18px}
-.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
-.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
-.boot{text-align:center;color:var(--mut);padding:30vh 0}
-.chip{min-height:40px;font-size:14px}
-#toast{bottom:calc(92px + env(safe-area-inset-bottom,0px));max-width:calc(100vw - 32px);text-align:center}
-@media(max-width:600px){
- header{padding:12px 16px}
- nav{left:0;right:0;bottom:0;transform:none;max-width:none;border-radius:20px 20px 0 0;border-width:1px 0 0;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));justify-content:space-around}
- nav button{flex:1;min-width:0;padding:8px 2px;font-size:11px}
- .clock{gap:2vw;margin:20px 0}
- .fc{width:26vw;height:34vw;font-size:17vw;border-radius:6vw}
- .fc.sm{width:15vw;height:20vw;font-size:9vw;border-radius:4vw}
- .dots{gap:5vw}.dots i{width:2vw;height:2vw}
- .row{flex-direction:column;align-items:stretch}.row .btn{width:100%;height:56px}
- .alert{flex-direction:column;align-items:stretch}.alert .btn{width:100%}
- .card{padding:16px}
- .stat{grid-template-columns:1fr 1fr}
- .li{flex-wrap:wrap}
+
+:root[data-theme="light"] {
+  --mut: #52525b;
+}
+
+body {
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-text-size-adjust: 100%;
+}
+
+main {
+  padding: 8px 16px calc(110px + env(safe-area-inset-bottom, 0px));
+}
+
+h3 {
+  font-size: 18px;
+}
+
+input,
+select,
+textarea {
+  font-size: 16px;
+  min-height: 46px;
+}
+
+.mut,
+.cap,
+.sub,
+.note {
+  font-size: 14px;
+}
+
+.two {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+}
+
+.grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+}
+
+.boot {
+  text-align: center;
+  color: var(--mut);
+  padding: 30vh 0;
+}
+
+.chip {
+  min-height: 40px;
+  font-size: 14px;
+}
+
+#toast {
+  bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+  max-width: calc(100vw - 32px);
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  header {
+    padding: 12px 16px;
+  }
+
+  nav {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    transform: none;
+    max-width: none;
+    border-radius: 20px 20px 0 0;
+    border-width: 1px 0 0;
+    padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
+    justify-content: space-around;
+  }
+
+  nav button {
+    flex: 1;
+    min-width: 0;
+    padding: 8px 2px;
+    font-size: 11px;
+  }
+
+  .clock {
+    gap: 2vw;
+    margin: 20px 0;
+  }
+
+  .fc {
+    width: 26vw;
+    height: 34vw;
+    font-size: 17vw;
+    border-radius: 6vw;
+  }
+
+  .fc.sm {
+    width: 15vw;
+    height: 20vw;
+    font-size: 9vw;
+    border-radius: 4vw;
+  }
+
+  .dots {
+    gap: 5vw;
+  }
+
+  .dots i {
+    width: 2vw;
+    height: 2vw;
+  }
+
+  .row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .row .btn {
+    width: 100%;
+    height: 56px;
+  }
+
+  .alert {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .alert .btn {
+    width: 100%;
+  }
+
+  .card {
+    padding: 16px;
+  }
+
+  .stat {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .li {
+    flex-wrap: wrap;
+  }
 }
