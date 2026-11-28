@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MoveBreak</title>
+<meta name="theme-color" content="#000000">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css?v=4">
+</head>
+<body>
+<header>
+  <div class="ttl"><span id="ti"></span><span id="t"></span></div>
+  <div><button class="ib" data-a="theme" aria-label="Alternar tema" id="bt"></button><button class="ib" data-a="full" aria-label="Tela cheia" id="bf"></button></div>
+</header>
+<main id="v"></main>
+<nav id="nav" aria-label="Navegação"></nav>
+<div id="toast" role="status"></div>
+<script>
+(function () {
+  function view() { return document.getElementById('v'); }
+  function empty() { var v = view(); return !v || !v.textContent.trim() || /Carregando/.test(v.textContent); }
+  function show(m) {
+    var v = view(); if (!v) return;
+    v.innerHTML = '<div class="card" style="margin:20px 16px"><h3>Não foi possível abrir o app</h3><p style="color:#f87171;word-break:break-word"></p><button class="btn" onclick="location.reload()">Tentar de novo</button></div>';
+    v.querySelector('p').textContent = m;
+  }
+  window.addEventListener('error', function (e) {
+    var t = e.target;
+    if (t && t !== window && (t.tagName === 'SCRIPT' || t.tagName === 'LINK')) {
+      show('Arquivo não carregado: ' + (t.src || t.href)); return;
+    }
+    if (!empty()) return;
+    var m = e.message || 'Erro desconhecido';
+    if (/createClient|supabase/i.test(m)) m = 'A biblioteca do Supabase não carregou. Verifique a internet ou bloqueadores de anúncios. (' + m + ')';
+    show(m + (e.lineno ? ' [linha ' + e.lineno + ']' : ''));
+  }, true);
+  window.addEventListener('unhandledrejection', function (e) {
+    if (empty()) show((e.reason && e.reason.message) || String(e.reason));
+  });
+  window.addEventListener('load', function () {
+    setTimeout(function () {
+      if (typeof loadAppData === 'undefined') show('O arquivo script.js não foi carregado. Confira se está na mesma pasta do index.html e se o nome é exatamente script.js.');
+    }, 400);
+  });
+})();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="script.js?v=4"></script>
+</body>
+</html>

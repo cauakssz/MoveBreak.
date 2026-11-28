@@ -1,0 +1,698 @@
+/* =========================================================
+   1. Variáveis e tema
+   ========================================================= */
+
+:root {
+  --bg: #000;
+  --card: #111;
+  --card2: #1b1b1b;
+  --line: #2a2a2a;
+  --fg: #e6e6e6;
+  --mut: #8a8a8a;
+  --ac: #3b82f6;
+  --ok: #34d399;
+  --btn: #f4f4f5;
+  --btnfg: #000;
+
+  color-scheme: dark;
+  box-sizing: border-box;
+
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #f4f4f5;
+    --card: #fff;
+    --card2: #ececee;
+    --line: #d9d9dd;
+    --fg: #18181b;
+    --mut: #6b7280;
+    --ac: #2563eb;
+    --ok: #059669;
+    --btn: #18181b;
+    --btnfg: #fff;
+
+    color-scheme: light;
+  }
+}
+
+:root[data-theme="light"] {
+  --bg: #f4f4f5;
+  --card: #fff;
+  --card2: #ececee;
+  --line: #d9d9dd;
+  --fg: #18181b;
+  --mut: #6b7280;
+  --ac: #2563eb;
+  --ok: #059669;
+  --btn: #18181b;
+  --btnfg: #fff;
+
+  color-scheme: light;
+}
+
+
+/* =========================================================
+   2. Base
+   ========================================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+
+  background: var(--bg);
+  color: var(--fg);
+
+  font: 15px/1.45 Inter, system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+
+/* =========================================================
+   3. Cabeçalho
+   ========================================================= */
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 16px 20px;
+}
+
+.ttl {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.ttl svg {
+  color: var(--ac);
+}
+
+.ib {
+  padding: 8px;
+
+  background: none;
+  border: 0;
+  border-radius: 10px;
+
+  color: var(--mut);
+
+  cursor: pointer;
+}
+
+.ib:hover {
+  color: var(--fg);
+}
+
+
+/* =========================================================
+   4. Conteúdo principal
+   ========================================================= */
+
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 8px 20px 140px;
+}
+
+
+/* =========================================================
+   5. Navegação
+   ========================================================= */
+
+nav {
+  position: fixed;
+  left: 50%;
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+
+  z-index: 5;
+
+  display: flex;
+  gap: 2px;
+
+  transform: translateX(-50%);
+
+  max-width: calc(100vw - 12px);
+  padding: 6px;
+
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 26px;
+}
+
+nav button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+
+  min-width: 54px;
+  padding: 8px;
+
+  background: none;
+  border: 0;
+  border-radius: 18px;
+
+  color: var(--fg);
+
+  font: 600 11px/1.2 inherit;
+  font-family: inherit;
+
+  cursor: pointer;
+}
+
+nav button.on {
+  background: var(--card2);
+  color: var(--ac);
+}
+
+
+/* =========================================================
+   6. Cronômetros
+   ========================================================= */
+
+.clock {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(6px, 2vw, 24px);
+
+  margin: clamp(8px, 3vh, 40px) 0 26px;
+
+  perspective: 900px;
+}
+
+.fc {
+  position: relative;
+
+  display: grid;
+  place-items: center;
+
+  width: clamp(72px, 22vw, 290px);
+  height: clamp(96px, 29vw, 360px);
+
+  overflow: hidden;
+
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: clamp(18px, 4vw, 40px);
+
+  font-size: clamp(46px, 15vw, 190px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.fc.sm {
+  width: clamp(44px, 11vw, 150px);
+  height: clamp(60px, 15vw, 180px);
+
+  border-radius: clamp(12px, 2.4vw, 24px);
+
+  color: var(--mut);
+  font-size: clamp(26px, 7vw, 90px);
+}
+
+.fc::after {
+  content: "";
+
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+
+  height: 2px;
+
+  background: var(--bg);
+  opacity: 0.75;
+}
+
+.fc b {
+  display: block;
+  font-weight: inherit;
+}
+
+.fc.f b {
+  animation: fl 0.35s ease-out;
+}
+
+@keyframes fl {
+  from {
+    transform: rotateX(-80deg);
+    opacity: 0.2;
+  }
+
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fc.f b {
+    animation: none;
+  }
+}
+
+.dots {
+  display: flex;
+  flex-direction: column;
+  align-self: center;
+  gap: clamp(14px, 4vw, 40px);
+}
+
+.dots i {
+  width: clamp(8px, 1.6vw, 18px);
+  height: clamp(8px, 1.6vw, 18px);
+
+  border-radius: 50%;
+  background: var(--mut);
+}
+
+/* =========================================================
+   7. Botões
+   ========================================================= */
+
+.row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  height: 60px;
+  padding: 0 32px;
+
+  background: var(--btn);
+  color: var(--btnfg);
+
+  border: 0;
+  border-radius: 999px;
+
+  font: 600 17px inherit;
+  font-family: inherit;
+
+  cursor: pointer;
+}
+
+.btn.g {
+  background: var(--card);
+  color: var(--mut);
+}
+
+.btn.s {
+  height: 40px;
+  padding: 0 18px;
+  font-size: 14px;
+}
+
+
+/* =========================================================
+   8. Foco e textos
+   ========================================================= */
+
+.btn:focus-visible,
+.chip:focus-visible,
+.ib:focus-visible,
+nav button:focus-visible {
+  outline: 2px solid var(--ac);
+  outline-offset: 2px;
+}
+
+.cap,
+.sub {
+  margin: 14px 0 0;
+
+  color: var(--mut);
+
+  text-align: center;
+  font-size: 13px;
+}
+
+.sub {
+  margin: 0 0 6px;
+}
+
+
+/* =========================================================
+   9. Cards e grids
+   ========================================================= */
+
+.card {
+  padding: 18px 20px;
+
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+}
+
+.two {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+
+/* =========================================================
+   10. Alertas e progresso
+   ========================================================= */
+
+.alert {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+
+  max-width: 640px;
+  margin: 0 auto 6px;
+
+  border-color: var(--ac);
+  background: color-mix(in srgb, var(--ac) 14%, var(--card));
+}
+
+.bar {
+  height: 10px;
+  margin-top: 10px;
+
+  overflow: hidden;
+
+  background: var(--card2);
+  border-radius: 9px;
+}
+
+.bar i {
+  display: block;
+  height: 100%;
+
+  background: var(--ok);
+
+  transition: width 0.4s;
+}
+
+
+/* =========================================================
+   11. Informações e estatísticas
+   ========================================================= */
+
+.big {
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.mut {
+  color: var(--mut);
+  font-size: 13px;
+}
+
+.stat {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+.note {
+  margin-top: 24px;
+
+  color: var(--mut);
+
+  text-align: center;
+  font-size: 12px;
+}
+
+
+/* =========================================================
+   12. Filtros
+   ========================================================= */
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  margin: 6px 0 16px;
+}
+
+.chip {
+  padding: 6px 14px;
+
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+
+  color: var(--fg);
+
+  cursor: pointer;
+
+  font: inherit;
+  font-size: 13px;
+}
+
+.chip.on {
+  background: var(--ac);
+  border-color: var(--ac);
+  color: #fff;
+}
+
+
+/* =========================================================
+   13. Formulários
+   ========================================================= */
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+
+  background: var(--card2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+
+  color: var(--fg);
+
+  font: inherit;
+}
+
+label {
+  display: block;
+
+  margin: 12px 0 4px;
+
+  color: var(--mut);
+  font-size: 12px;
+}
+
+input[type="checkbox"] {
+  width: auto;
+  margin: 0;
+
+  accent-color: var(--ac);
+
+  cursor: pointer;
+}
+
+
+/* =========================================================
+   14. Lista e histórico
+   ========================================================= */
+
+ol {
+  margin: 8px 0 0;
+  padding-left: 20px;
+}
+
+ol li {
+  margin: 4px 0;
+}
+
+h2 {
+  margin: 26px 0 10px;
+  font-size: 16px;
+}
+
+h3 {
+  margin: 0 0 4px;
+  font-size: 16px;
+}
+
+.li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  padding: 11px 0;
+
+  border-bottom: 1px solid var(--line);
+}
+
+.li:last-child {
+  border: 0;
+}
+
+
+/* =========================================================
+   15. Gráfico semanal
+   ========================================================= */
+
+.wk {
+  display: flex;
+  gap: 10px;
+
+  height: 130px;
+  margin-top: 10px;
+}
+
+.wk div {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-end;
+
+  color: var(--mut);
+
+  text-align: center;
+  font-size: 11px;
+}
+
+.wk i {
+  display: block;
+
+  min-height: 3px;
+  margin-bottom: 6px;
+
+  background: var(--ac);
+  border-radius: 8px 8px 3px 3px;
+}
+
+
+/* =========================================================
+   16. Toast
+   ========================================================= */
+
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(100px + env(safe-area-inset-bottom, 0px));
+
+  z-index: 9;
+
+  padding: 10px 20px;
+
+  transform: translateX(-50%);
+
+  background: var(--btn);
+  color: var(--btnfg);
+
+  border-radius: 999px;
+
+  font-weight: 600;
+
+  opacity: 0;
+  pointer-events: none;
+
+  transition: opacity 0.25s;
+}
+
+#toast.on {
+  opacity: 1;
+}
+
+
+/* =========================================================
+   17. Primeiro acesso
+   ========================================================= */
+
+.wel {
+  max-width: 420px;
+  margin: 6vh auto 0;
+}
+
+
+/* =========================================================
+   18. Responsividade
+   ========================================================= */
+
+@media (max-width: 600px) {
+  nav {
+    gap: 0;
+    padding: 5px;
+  }
+
+  nav button {
+    min-width: 46px;
+    padding: 7px 5px;
+    font-size: 10px;
+  }
+
+  .wel {
+    margin-top: 3vh;
+  }
+
+  .btn {
+    padding: 0 22px;
+  }
+
+  .li {
+    align-items: flex-start;
+  }
+
+  .wk {
+    gap: 5px;
+  }
+}
+/* ===== Correções para celular e leitura ===== */
+:root{--mut:#a8a8b0}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--mut:#52525b}}
+:root[data-theme="light"]{--mut:#52525b}
+body{font-size:16px;line-height:1.55;-webkit-text-size-adjust:100%}
+main{padding:8px 16px calc(110px + env(safe-area-inset-bottom,0px))}
+input,select,textarea{font-size:16px;min-height:46px}
+.mut,.cap,.sub,.note{font-size:14px}
+h3{font-size:18px}
+.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
+.boot{text-align:center;color:var(--mut);padding:30vh 0}
+.chip{min-height:40px;font-size:14px}
+#toast{bottom:calc(92px + env(safe-area-inset-bottom,0px));max-width:calc(100vw - 32px);text-align:center}
+@media(max-width:600px){
+ header{padding:12px 16px}
+ nav{left:0;right:0;bottom:0;transform:none;max-width:none;border-radius:20px 20px 0 0;border-width:1px 0 0;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));justify-content:space-around}
+ nav button{flex:1;min-width:0;padding:8px 2px;font-size:11px}
+ .clock{gap:2vw;margin:20px 0}
+ .fc{width:26vw;height:34vw;font-size:17vw;border-radius:6vw}
+ .fc.sm{width:15vw;height:20vw;font-size:9vw;border-radius:4vw}
+ .dots{gap:5vw}.dots i{width:2vw;height:2vw}
+ .row{flex-direction:column;align-items:stretch}.row .btn{width:100%;height:56px}
+ .alert{flex-direction:column;align-items:stretch}.alert .btn{width:100%}
+ .card{padding:16px}
+ .stat{grid-template-columns:1fr 1fr}
+ .li{flex-wrap:wrap}
+}
